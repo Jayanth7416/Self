@@ -62,7 +62,7 @@ try {
 // High-Taste Merge: Explicit invariant + bounded retry + observable failure
 await retryWithBackoff(() => syncUserCache(id), {
   maxAttempts: 3,
-  idempotencyKey: &#96;sync:${id}:${version}&#96;,
+  idempotencyKey: "sync:" + id + ":" + version,
   onExhausted: (err) => metrics.increment("cache_sync_failed", { id, err })
 });</div>
 

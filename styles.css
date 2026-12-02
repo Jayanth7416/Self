@@ -1989,19 +1989,7 @@ input[type="range"] {
   transform: translateY(0);
 }
 
-@media (max-width: 960px) {
-  .article-grid,
-  .lab-workbench,
-  .simulator-controls-row,
-  .graph-shell {
-    grid-template-columns: 1fr;
-  }
-
-  .article-sidebar {
-    position: static;
-    order: 2;
-  }
-
+@media (max-width: 1120px) {
   .nav-inner {
     height: auto;
     padding-top: 12px;
@@ -2014,6 +2002,20 @@ input[type="range"] {
     width: 100%;
     justify-content: flex-start;
     overflow-x: auto;
+  }
+}
+
+@media (max-width: 960px) {
+  .article-grid,
+  .lab-workbench,
+  .simulator-controls-row,
+  .graph-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .article-sidebar {
+    position: static;
+    order: 2;
   }
 
   .archive-toolbar {
