@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-font-scale="md">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signal &amp; Craft — Essays on AI Agents, Engineering &amp; Deep Work</title>
-  <meta name="description" content="Thoughtful essays on how AI agents are rewiring daily workflows, resilient software architecture, and reclaiming deep human focus." />
-  <meta property="og:title" content="The Co-Pilot Paradox: How AI Agents Are Rewiring Daily Workflows" />
-  <meta property="og:description" content="Where autonomous agents create 10x leverage—and why taste, problem framing, and human judgment matter more than ever." />
+  <title>Signal &amp; Craft — Interactive AI Engineering Studio &amp; Essays</title>
+  <meta name="description" content="An interactive publication and engineering studio exploring AI agents, software taste, resilient architecture, and deep human focus." />
+  <meta property="og:title" content="Signal &amp; Craft — Interactive AI Engineering Studio" />
+  <meta property="og:description" content="Explore essays on software taste and AI agents, run a live autonomous agent loop sandbox, listen with neural audio, and map concepts interactively." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -26,46 +26,67 @@
         <span class="brand-mark">✦</span>
         <div class="brand-text">
           <span class="brand-name">Signal &amp; Craft</span>
-          <span class="brand-tagline">AI, Systems &amp; Human Judgment</span>
+          <span class="brand-tagline">AI Engineering Studio • v2.0</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <button class="nav-btn active" data-view="featured">Featured Essay</button>
-        <button class="nav-btn" data-view="all-posts">All Essays <span class="badge-count">4</span></button>
-        <button class="nav-btn" data-view="interactive">Workflow Simulator</button>
+        <button class="nav-btn active" data-view="featured">Featured</button>
+        <button class="nav-btn" data-view="agent-lab">Agent Sandbox <span class="live-dot-pill">LIVE</span></button>
+        <button class="nav-btn" data-view="interactive">ROI Simulator</button>
+        <button class="nav-btn" data-view="knowledge-graph">Concept Map</button>
+        <button class="nav-btn" data-view="all-posts">Essays <span class="badge-count" id="essayCountBadge">5</span></button>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="sharePageBtn" title="Copy page link" aria-label="Copy page link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        <button class="cmd-trigger-btn" id="cmdTriggerBtn" title="Open Command Palette (Cmd+K or /)" aria-label="Open Command Palette">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span class="cmd-trigger-label">Search</span>
+          <kbd>⌘K</kbd>
         </button>
-        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
-          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+
+        <button class="icon-btn" id="ambientToggleBtn" title="Toggle Deep Work Ambient Soundscape" aria-label="Toggle Deep Work Ambient Soundscape">
+          <span class="eq-bars" id="ambientEqBars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <button class="icon-btn" id="zenModeBtn" title="Toggle Zen Reading Mode" aria-label="Toggle Zen Reading Mode">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+        </button>
+
+        <button class="icon-btn theme-cycle-btn" id="themeToggle" title="Cycle Editorial Theme (Obsidian / Paper / Phosphor / Dusk)" aria-label="Cycle Editorial Theme">
+          <span class="theme-dot" id="themeIndicatorDot" aria-hidden="true"></span>
+          <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button class="icon-btn" id="sharePageBtn" title="Copy page link" aria-label="Copy page link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero / Featured Article Header -->
+    <!-- Hero / Featured Article Header with Interactive Canvas Constellation -->
     <section class="article-hero" id="articleHero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <div class="hero-meta">
           <span class="category-pill" id="heroCategory">AI &amp; Productivity</span>
           <span class="meta-dot">•</span>
-          <time id="heroDate" datetime="2026-11-02">November 2, 2026</time>
+          <time id="heroDate" datetime="2026-12-02">December 2, 2026</time>
           <span class="meta-dot">•</span>
-          <span id="heroReadTime">8 min read</span>
+          <span id="heroReadTime">7 min read</span>
         </div>
 
         <h1 class="hero-title" id="heroTitle">
-          The Co-Pilot Paradox: How AI Agents Are Rewiring Daily Workflows (And What Still Needs a Human Touch)
+          The Architecture of Taste: Why Software Craftsmanship Matters More When Code Is Free
         </h1>
 
         <p class="hero-subtitle" id="heroSubtitle">
-          We are moving from prompt-and-paste chatbots to autonomous agents that read context, execute tools, and iterate. When execution becomes cheap, human taste, problem framing, and verification become the ultimate bottlenecks.
+          When generation approaches zero marginal cost, the scarcest skill in engineering shifts from typing syntax to curating coherence, enforcing sharp invariants, and designing systems that feel effortless.
         </p>
 
         <div class="author-bar">
@@ -73,24 +94,47 @@
             <div class="author-avatar">JK</div>
             <div>
               <div class="author-name">Jayanth Kumar</div>
-              <div class="author-role">Builder &amp; Technologist • Public Notebook</div>
+              <div class="author-role">Builder &amp; Technologist • Public Engineering Studio</div>
             </div>
           </div>
 
           <div class="article-actions">
+            <div class="font-scale-group" role="group" aria-label="Reading font size">
+              <button class="font-step-btn" id="fontDecBtn" title="Decrease font size" aria-label="Decrease font size">A-</button>
+              <button class="font-step-btn" id="fontIncBtn" title="Increase font size" aria-label="Increase font size">A+</button>
+            </div>
             <button class="action-pill" id="applaudBtn" aria-label="Applaud this essay">
               <span class="clap-icon">👏</span>
-              <span id="clapCount">142</span>
+              <span id="clapCount">184</span>
             </button>
             <button class="action-pill" id="bookmarkBtn" aria-label="Bookmark essay">
               <span id="bookmarkLabel">Bookmark</span>
             </button>
           </div>
         </div>
+
+        <!-- Neural Essay Audio Narrator Bar -->
+        <div class="audio-player-bar" id="audioPlayerBar">
+          <div class="audio-controls-left">
+            <button class="audio-play-btn" id="audioPlayBtn" aria-label="Play or pause essay narration">
+              ▶ Listen
+            </button>
+            <button class="audio-mini-btn" id="audioStopBtn" title="Stop narration" aria-label="Stop narration">■</button>
+            <button class="audio-mini-btn" id="audioSpeedBtn" title="Cycle narration speed">1x</button>
+          </div>
+          <div class="audio-meta-wrap">
+            <div class="audio-status-row">
+              <span class="audio-status-text" id="audioStatusText">Listen to this essay • Hands-free neural narration</span>
+            </div>
+            <div class="audio-progress-track" aria-hidden="true">
+              <div class="audio-progress-fill" id="audioProgressFill"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Main Layout: Sidebar TOC + Article Body -->
+    <!-- Main Layout: Sidebar TOC + Highlights + Article Body -->
     <section class="content-section container">
       <div class="article-grid">
         <!-- Sticky Sidebar -->
@@ -105,8 +149,18 @@
           <div class="sidebar-card highlight-box">
             <div class="sidebar-label">Core Takeaway</div>
             <p class="sidebar-quote" id="sidebarTakeaway">
-              “AI agents don’t eliminate the need for senior judgment—they remove the friction that used to hide whether you had clear judgment in the first place.”
+              “When code becomes abundant, restraint becomes the ultimate engineering superpower.”
             </p>
+          </div>
+
+          <div class="sidebar-card" id="highlightsCard">
+            <div class="sidebar-card-header">
+              <div class="sidebar-label">Your Highlights (<span id="highlightsCount">0</span>)</div>
+              <button class="text-link-btn" id="clearHighlightsBtn" title="Clear saved highlights">Clear</button>
+            </div>
+            <div class="highlights-list" id="highlightsList">
+              <p class="highlights-empty">Select any sentence in the essay to save a highlight or copy a formatted quote.</p>
+            </div>
           </div>
 
           <div class="sidebar-card">
@@ -124,24 +178,142 @@
       </div>
     </section>
 
-    <!-- Interactive Workflow Delegation Calculator Section -->
+    <!-- Interactive Autonomous Agent Loop Sandbox -->
+    <section class="agent-lab-section" id="agentLabSection">
+      <div class="container">
+        <div class="lab-shell">
+          <div class="lab-header">
+            <div>
+              <span class="category-pill">Live Engineering Lab</span>
+              <h2>Autonomous Agent Loop Sandbox</h2>
+              <p>Watch a closed-loop engineering agent diagnose a production issue through <strong>Observe → Plan → Act → Verify</strong>—then step in at the <strong>Human Judgment Gate</strong> to make the architectural trade-off call.</p>
+            </div>
+            <div class="lab-controls">
+              <button class="primary-lab-btn" id="runAgentBtn">▶ Run Agent Loop</button>
+              <button class="secondary-lab-btn" id="resetAgentBtn">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="scenario-tabs" id="scenarioTabs" role="tablist" aria-label="Agent incident scenarios">
+            <!-- Populated by app.js -->
+          </div>
+
+          <!-- 5-Stage Pipeline Stepper -->
+          <div class="pipeline-stepper" id="agentPipelineStages">
+            <div class="stage-node" data-stage="0">
+              <span class="stage-num">01</span>
+              <span class="stage-name">Observe</span>
+            </div>
+            <div class="stage-connector"></div>
+            <div class="stage-node" data-stage="1">
+              <span class="stage-num">02</span>
+              <span class="stage-name">Plan</span>
+            </div>
+            <div class="stage-connector"></div>
+            <div class="stage-node" data-stage="2">
+              <span class="stage-num">03</span>
+              <span class="stage-name">Act &amp; Patch</span>
+            </div>
+            <div class="stage-connector"></div>
+            <div class="stage-node" data-stage="3">
+              <span class="stage-num">04</span>
+              <span class="stage-name">Verify</span>
+            </div>
+            <div class="stage-connector"></div>
+            <div class="stage-node" data-stage="4">
+              <span class="stage-num">05</span>
+              <span class="stage-name">Human Gate</span>
+            </div>
+          </div>
+
+          <!-- Two-column Workbench -->
+          <div class="lab-workbench">
+            <div class="terminal-panel">
+              <div class="panel-chrome">
+                <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="panel-title">agent-telemetry.log</span>
+              </div>
+              <div class="terminal-output" id="agentTerminalOutput" aria-live="polite">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+
+            <div class="diff-gate-panel">
+              <div class="panel-chrome">
+                <span class="panel-title">proposed-patch.diff &amp; architecture gate</span>
+              </div>
+              <div class="diff-viewer" id="agentDiffView">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="human-gate-box" id="humanGatePanel">
+                <div class="gate-header">
+                  <span class="gate-badge">HUMAN JUDGMENT GATE</span>
+                  <span class="gate-prompt" id="gateQuestionText">Run the loop above to reach the architectural decision checkpoint.</span>
+                </div>
+                <div class="gate-options">
+                  <button class="gate-option-btn" id="gateOptionA" disabled>Option A</button>
+                  <button class="gate-option-btn" id="gateOptionB" disabled>Option B</button>
+                </div>
+                <div class="outcome-card" id="agentOutcomeCard" hidden>
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workflow Delegation Calculator Section v2 -->
     <section class="simulator-section" id="simulatorSection">
       <div class="container">
         <div class="simulator-card">
           <div class="simulator-header">
             <div>
-              <span class="category-pill">Interactive Framework</span>
+              <span class="category-pill">Interactive ROI Framework</span>
               <h2>The “Delegate vs. Own” Workflow Simulator</h2>
-              <p>Toggle your weekly engineering &amp; knowledge-work tasks below to see how an agentic workflow shifts your hours—and where human sign-off remains non-negotiable.</p>
+              <p>Toggle weekly tasks and adjust your team size to forecast annual capacity reclaimed for high-judgment architecture and product craft.</p>
             </div>
             <div class="simulator-stats">
               <div class="stat-box">
                 <span class="stat-value" id="hoursSavedVal">11.5h</span>
-                <span class="stat-label">Saved / Week</span>
+                <span class="stat-label">Saved / Dev / Wk</span>
               </div>
               <div class="stat-box accent">
                 <span class="stat-value" id="deepWorkGainVal">+38%</span>
-                <span class="stat-label">Deep Focus Capacity</span>
+                <span class="stat-label">Deep Focus Boost</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="annualHoursVal">2,990h</span>
+                <span class="stat-label">Team Hours / Year</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="simulator-controls-row">
+            <div class="team-slider-wrap">
+              <div class="slider-label-row">
+                <label for="teamSizeSlider">Engineering Team Size</label>
+                <span class="team-size-pill" id="teamSizeLabel">5 engineers</span>
+              </div>
+              <input type="range" id="teamSizeSlider" min="1" max="25" value="5" />
+            </div>
+
+            <div class="capacity-meter-wrap">
+              <div class="slider-label-row">
+                <span>Weekly Cognitive Bandwidth Split</span>
+                <span class="capacity-hint">40h baseline week</span>
+              </div>
+              <div class="allocation-bar" id="allocationBar">
+                <div class="alloc-seg manual" id="allocManual" style="width: 35%;"></div>
+                <div class="alloc-seg agent" id="allocAgent" style="width: 29%;"></div>
+                <div class="alloc-seg deep" id="allocDeep" style="width: 36%;"></div>
+              </div>
+              <div class="allocation-legend">
+                <span><i class="dot manual"></i> Remaining Glue Work</span>
+                <span><i class="dot agent"></i> Reclaimed by Agents</span>
+                <span><i class="dot deep"></i> Deep Architecture &amp; Taste</span>
               </div>
             </div>
           </div>
@@ -153,20 +325,53 @@
       </div>
     </section>
 
+    <!-- Interactive Concept Constellation / Knowledge Graph -->
+    <section class="knowledge-graph-section" id="knowledgeGraphSection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="category-pill">Mental Models</span>
+            <h2>The Signal &amp; Craft Concept Map</h2>
+            <p>Hover any node to trace how ideas connect across essays—click an essay or concept node to inspect and jump straight in.</p>
+          </div>
+        </div>
+
+        <div class="graph-shell">
+          <div class="graph-canvas-wrap">
+            <svg id="conceptGraphSvg" viewBox="0 0 900 420" role="img" aria-label="Interactive knowledge graph linking essays and core concepts"></svg>
+          </div>
+          <aside class="graph-inspector" id="graphNodeDetail">
+            <div class="sidebar-label">Selected Node</div>
+            <span class="category-pill" id="graphDetailType">Core Essay</span>
+            <h3 id="graphDetailTitle">The Architecture of Taste</h3>
+            <p id="graphDetailDesc">Select any node on the constellation map to explore how verification pyramids, attention residue, and boring architecture reinforce one another.</p>
+            <div class="graph-connections-wrap">
+              <div class="sidebar-label">Connected Ideas</div>
+              <ul class="graph-connections-list" id="graphConnectionsList"></ul>
+            </div>
+            <button class="primary-lab-btn" id="graphReadBtn">Open Linked Essay →</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- All Essays / Explore More Topics Section -->
     <section class="more-essays-section" id="allPostsSection">
       <div class="container">
         <div class="section-header">
           <div>
             <h2>Explore More High-Signal Topics</h2>
-            <p>Curated reads on systems engineering, deep work psychology, and cloud architecture—click any essay to read in full.</p>
+            <p>Curated reads on AI craft, systems engineering, deep work psychology, and cloud economics.</p>
           </div>
-          <div class="filter-controls" id="categoryFilters">
-            <button class="filter-chip active" data-category="all">All Topics</button>
-            <button class="filter-chip" data-category="AI & Productivity">AI &amp; Productivity</button>
-            <button class="filter-chip" data-category="Systems & Engineering">Systems &amp; Engineering</button>
-            <button class="filter-chip" data-category="Focus & Psychology">Focus &amp; Psychology</button>
-            <button class="filter-chip" data-category="Data & Cloud">Data &amp; Cloud</button>
+          <div class="archive-toolbar">
+            <input type="search" id="archiveSearchInput" class="archive-search" placeholder="Filter essays by keyword..." aria-label="Filter essays by keyword" />
+            <div class="filter-controls" id="categoryFilters">
+              <button class="filter-chip active" data-category="all">All Topics</button>
+              <button class="filter-chip" data-category="AI & Productivity">AI &amp; Productivity</button>
+              <button class="filter-chip" data-category="Systems & Engineering">Systems &amp; Engineering</button>
+              <button class="filter-chip" data-category="Focus & Psychology">Focus &amp; Psychology</button>
+              <button class="filter-chip" data-category="Data & Cloud">Data &amp; Cloud</button>
+            </div>
           </div>
         </div>
 
@@ -181,15 +386,43 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="brand-mark">✦</span>
-        <span><strong>Signal &amp; Craft</strong> — Published by Jayanth Kumar</span>
+        <span><strong>Signal &amp; Craft</strong> — Interactive Studio by Jayanth Kumar</span>
       </div>
       <div class="footer-links">
+        <span class="footer-shortcut-hint">Press <kbd>⌘K</kbd> anywhere</span>
+        <span>•</span>
         <a href="https://github.com/Jayanth7416/Self" target="_blank" rel="noopener">GitHub Repository</a>
         <span>•</span>
         <a href="#top">Back to Top ↑</a>
       </div>
     </div>
   </footer>
+
+  <!-- Floating Text Selection Highlight Popover -->
+  <div class="selection-popover" id="selectionPopover" role="toolbar" aria-label="Selection actions" hidden>
+    <button class="popover-btn" id="saveHighlightBtn">✦ Highlight</button>
+    <span class="popover-divider"></span>
+    <button class="popover-btn" id="copyQuoteBtn">📋 Copy Quote</button>
+  </div>
+
+  <!-- Universal Command Palette (Cmd+K / Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmdPaletteBackdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="cmdSearchInput" placeholder="Search essays, jump to labs, switch themes, or run actions..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResultsList">
+        <!-- Populated dynamically by app.js -->
+      </div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Select</span>
+        <span><kbd>ESC</kbd> Close</span>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toastNotification" role="status" aria-live="polite">Link copied to clipboard!</div>
 
